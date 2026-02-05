@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BuildWise Construction</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script defer src="script.js"></script>
+</head>
+<body>
+  <!-- Navigation Bar -->
+  <nav id="navbar">
+    <div class="logo">BuildWise</div>
+    <ul>
+      <li><a href="#home">Home</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#reviews">Reviews</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- Hero Section -->
+  <section id="home" class="hero">
+    <div class="hero-slider">
+      <div class="hero-slide active" style="background-image:url('https://images.unsplash.com/photo-1503389152951-9dc6a7a7d3bb?auto=format&fit=crop&w=1200&q=80')"></div>
+      <div class="hero-slide" style="background-image:url('https://images.unsplash.com/photo-1465101046530-73398c7f28ca?auto=format&fit=crop&w=1200&q=80')"></div>
+      <div class="hero-slide" style="background-image:url('https://images.unsplash.com/photo-1512918728675-ed5a9ecdebfd?auto=format&fit=crop&w=1200&q=80')"></div>
+      <!-- Add more slides as needed -->
+    </div>
+    <div class="hero-content">
+      <h1 class="hero-title">We Build Your Dreams</h1>
+      <p class="hero-subtitle">Professional | Reliable | Quality Construction</p>
+      <a href="#contact" class="btn">Get a Free Quote</a>
+    </div>
+  </section>
+
+  <!-- Services Section -->
+  <section id="services">
+    <h2>Our Services</h2>
+    <div class="service-cards">
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=400&q=80" alt="General Contracting">
+        <h3>General Contracting</h3>
+        <p>From planning to finishing, we handle every aspect of your construction project.</p>
+      </div>
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1464983953574-0892a716854b?auto=format&fit=crop&w=400&q=80" alt="Renovations">
+        <h3>Renovations</h3>
+        <p>Upgrade or remodel your property with our expert renovation services.</p>
+      </div>
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1416339306562-f3d12fefd36f?auto=format&fit=crop&w=400&q=80" alt="Consulting">
+        <h3>Consulting</h3>
+        <p>Get professional advice and project management from industry leaders.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects Section -->
+  <section id="projects">
+    <h2>Our Projects</h2>
+    <div class="project-grid">
+      <div class="project-card">
+        <img src="https://images.unsplash.com/photo-1454023492550-5696f8ff10e1?auto=format&fit=crop&w=400&q=80" alt="Modern Office">
+        <h4>Modern Office Complex</h4>
+      </div>
+      <div class="project-card">
+        <img src="https://images.unsplash.com/photo-1432888498266-38ffec3eaf0a?auto=format&fit=crop&w=400&q=80" alt="Luxury Home">
+        <h4>Luxury Home Remodel</h4>
+      </div>
+      <div class="project-card">
+        <img src="https://images.unsplash.com/photo-1465101046530-73398c7f28ca?auto=format&fit=crop&w=400&q=80" alt="Bridge"></img>
+        <h4>Bridge Construction</h4>
+      </div>
+      <div class="project-card">
+        <img src="https://images.unsplash.com/photo-1512918728675-ed5a9ecdebfd?auto=format&fit=crop&w=400&q=80" alt="Retail Center">
+        <h4>Retail Center Buildout</h4>
+      </div>
+    </div>
+  </section>
+
+  <!-- Reviews Section -->
+  <section id="reviews">
+    <h2>Customer Reviews</h2>
+    <div id="reviews-container">
+      <!-- Reviews injected here by script.js -->
+    </div>
+    <div id="review-form-section">
+      <form id="review-form">
+        <h3>Leave a Review</h3>
+        <input type="text" id="reviewer" placeholder="Your Name" required>
+        <textarea id="review-message" placeholder="Your review..." required></textarea>
+        <button type="submit">Submit Review</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact">
+    <h2>Contact Us</h2>
+    <form id="contact-form">
+      <input type="text" id="contact-name" placeholder="Full Name" required>
+      <input type="email" id="contact-email" placeholder="Email Address" required>
+      <textarea id="contact-message" placeholder="Your Message" required></textarea>
+      <button type="submit">Send Message</button>
+    </form>
+    <p>For admin access, <a href="admin.html">login here</a>.</p>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2025 BuildWise Construction. All rights reserved.</p>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,521 @@
+/* ----------------------
+   RESET & BASE STYLES
+----------------------- */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+html, body {
+  font-family: 'Segoe UI', Arial, sans-serif;
+  color: #252525;
+  background: #f6f7fa;
+  min-height: 100vh;
+}
+a {
+  color: #d9a444;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+a:hover { color: #b37514; }
+
+/* ----------------------
+   NAVIGATION BAR
+----------------------- */
+nav#navbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(35, 35, 35, 0.96);
+  box-shadow: 0 2px 8px #0001;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem 2rem;
+}
+nav .logo {
+  color: #d9a444;
+  font-size: 2rem;
+  font-weight: bold;
+  font-family: 'Montserrat', Arial, sans-serif;
+  letter-spacing: 2px;
+}
+nav ul {
+  list-style: none;
+  display: flex;
+  gap: 2rem;
+}
+nav ul li a {
+  color: #fff;
+  font-weight: 500;
+  letter-spacing: 1px;
+  font-size: 1.05rem;
+  padding: 0.4em 0.8em;
+  border-radius: 4px;
+  transition: background 0.15s;
+}
+nav ul li a.active, nav ul li a:hover {
+  background: #d9a444;
+  color: #222;
+}
+
+/* ----------------------
+   HERO SECTION
+----------------------- */
+.hero {
+  min-height: 70vh;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  overflow: hidden;
+}
+/* HERO SLIDER */
+.hero-slider {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100vw;
+  height: 100%;
+  z-index: 0;
+  overflow: hidden;
+}
+.hero-slide {
+  position: absolute;
+  top: 0; left: 0; right:0; bottom:0;
+  width: 100vw; height: 100%;
+  background-size: cover;
+  background-position: center;
+  opacity: 0;
+  transition: opacity 1s cubic-bezier(0.4,0,0.2,1);
+  will-change: opacity;
+}
+.hero-slide.active {
+  opacity: 1;
+  z-index: 1;
+}
+.hero-content {
+  z-index: 1;
+  position: relative;
+  color: #fff;
+  width: 100%;
+}
+.hero-title {
+  font-size: 2.7rem;
+  letter-spacing: 2px;
+  font-weight: 800;
+  margin-bottom: 1rem;
+  text-shadow: 0 6px 28px #222b;
+  line-height: 1.2;
+}
+.hero-subtitle {
+  font-size: 1.25rem;
+  margin-bottom: 1.8rem;
+  text-shadow: 0 4px 18px #222a;
+}
+.btn {
+  background: #d9a444;
+  color: #222;
+  padding: 0.7em 2em;
+  font-size: 1.15rem;
+  font-weight: 600;
+  border-radius: 3px;
+  box-shadow: 0 4px 18px #b3751444;
+  transition: background 0.15s;
+}
+.btn:hover { background: #b37514; color: #fff; }
+
+/* ----------------------
+   SERVICES
+----------------------- */
+#services {
+  padding: 2.8rem 4% 1.8rem;
+  background: #fff;
+  text-align: center;
+}
+#services h2 {
+  color: #d9a444;
+  margin-bottom: 1.25rem;
+  font-size: 2.3rem;
+  font-weight: 600;
+}
+.service-cards {
+  display: flex;
+  justify-content: center;
+  gap: 1.8rem;
+  flex-wrap: wrap;
+  margin: 2rem 0 0;
+}
+.card {
+  background: #f6f7fa;
+  box-shadow: 0 2px 8px #0001;
+  border-radius: 10px;
+  padding: 1.8rem 1.2rem;
+  text-align: center;
+  width: 300px;
+  min-height: 340px;
+  transition: transform 0.18s, box-shadow 0.14s;
+  cursor: pointer;
+}
+.card img {
+  width: 82px;
+  height: 82px;
+  object-fit: cover;
+  border-radius: 9px;
+  margin-bottom: 1rem;
+  border: 2px solid #d9a44444;
+}
+.card h3 {
+  color: #222;
+  margin-bottom: 0.7rem;
+  font-size: 1.15rem;
+  font-weight: bold;
+}
+.card p {
+  color: #555;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+.card:hover {
+  transform: translateY(-9px) scale(1.025);
+  box-shadow: 0 12px 40px #d9a44422, 0 1.5px 2.5px #0002;
+}
+
+/* ----------------------
+   PROJECTS
+----------------------- */
+#projects {
+  padding: 3.2rem 4% 2.2rem;
+  text-align: center;
+}
+#projects h2 {
+  color: #d9a444;
+  font-size: 2.2rem;
+  margin-bottom: 1.1rem;
+}
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.7rem;
+  margin-top: 2rem;
+}
+.project-card {
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 2px 12px #2222;
+  transition: transform 0.16s, box-shadow 0.16s;
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+}
+.project-card img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 10px 10px 0 0;
+  transition: filter 0.18s;
+}
+.project-card h4 {
+  margin: 1rem 0 1.1rem;
+  color: #444;
+  font-weight: 600;
+}
+.project-card:hover {
+  transform: translateY(-10px) scale(1.03);
+  box-shadow: 0 15px 48px #d9a44422, 0 2px 6px #0002;
+}
+.project-card:hover img {
+  filter: brightness(0.84);
+}
+
+/* ----------------------
+   REVIEWS
+----------------------- */
+#reviews {
+  background: #f8f9fb;
+  padding: 3.1rem 4% 2.1rem;
+  text-align: center;
+  min-height: 320px;
+}
+#reviews h2 {
+  color: #d9a444;
+  margin-bottom: 1.3rem;
+  font-size: 2.13rem;
+}
+#reviews-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.45rem;
+  margin-bottom: 2.2rem;
+}
+.review-card {
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 2px 12px #2222;
+  padding: 1.7rem 1.2rem 1rem;
+  width: 300px;
+  min-height: 120px;
+  text-align: left;
+  position: relative;
+  opacity: 0.97;
+  margin: 0.2rem 0;
+}
+.review-card .reviewer {
+  font-weight: bold;
+  color: #d9a444;
+  margin-bottom: 0.7rem;
+  display: block;
+}
+.review-card .status-pending {
+  background: #ffd35b;
+  color: #5c4c05;
+  font-size: 0.85rem;
+  border-radius: 8px;
+  padding: 0.07em 0.7em;
+  position: absolute;
+  top: 1.2rem; right: 1.2rem;
+}
+
+/* Review Form */
+#review-form-section {
+  max-width: 410px;
+  margin: 0 auto;
+  padding: 1.5rem 0 0;
+}
+#review-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  padding: 1.4rem 1.3rem 1.2rem;
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 2px 12px #2221;
+}
+#review-form input, #review-form textarea {
+  border: 1.2px solid #e5c473;
+  border-radius: 6px;
+  padding: 0.6em 1em;
+  font-size: 1rem;
+  font-family: inherit;
+  transition: border 0.19s;
+}
+#review-form input:focus, #review-form textarea:focus {
+  border: 1.2px solid #d9a444;
+  outline: none;
+}
+#review-form button {
+  background: #d9a444;
+  color: #222;
+  border: none;
+  border-radius: 3px;
+  padding: 0.65em 1.2em;
+  font-weight: bold;
+  font-size: 1.09rem;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+#review-form button:hover { background: #b37514; color: #fff; }
+
+/* ----------------------
+   CONTACT FORM
+----------------------- */
+#contact {
+  padding: 3.1rem 4% 2.2rem;
+  background: #fff;
+  text-align: center;
+}
+#contact h2 {
+  color: #d9a444;
+  font-size: 2.13rem;
+  margin-bottom: 1.25rem;
+  font-weight: 600;
+}
+#contact-form {
+  margin: 0 auto;
+  max-width: 430px;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 1.7rem 1.2rem;
+  background: #f8f9fb;
+  border-radius: 10px;
+  box-shadow: 0 2px 9px #e2aa4151;
+}
+#contact-form input, #contact-form textarea {
+  border: 1.2px solid #e5c473;
+  border-radius: 6px;
+  padding: 0.6em 1em;
+  font-size: 1rem;
+  font-family: inherit;
+  transition: border 0.19s;
+}
+#contact-form input:focus, #contact-form textarea:focus {
+  border: 1.2px solid #d9a444;
+  outline: none;
+}
+#contact-form button {
+  background: #d9a444;
+  color: #222;
+  border: none;
+  border-radius: 3px;
+  padding: 0.65em 1.2em;
+  font-weight: bold;
+  font-size: 1.09rem;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+#contact-form button:hover { background: #b37514; color: #fff; }
+
+#contact p {
+  margin-top: 2.1rem;
+  color: #888;
+  font-size: 1rem;
+}
+
+/* ----------------------
+   FOOTER
+----------------------- */
+footer {
+  text-align: center;
+  padding: 1.1rem;
+  background: #232323;
+  color: #fff;
+  font-size: 1.08rem;
+  letter-spacing: 0.5px;
+}
+
+/* ----------------------
+   ADMIN PANEL
+----------------------- */
+.admin-login {
+  max-width: 380px;
+  background: #fff;
+  margin: 3rem auto;
+  padding: 2.3rem 2.1rem 1.8rem;
+  border-radius: 12px;
+  box-shadow: 0 2px 18px #23232322;
+  text-align: left;
+}
+.admin-login h2 {
+  color: #d9a444;
+  margin-bottom: 0.9rem;
+  font-size: 2rem;
+}
+#admin-login-form label { font-weight: 500; font-size: 1.02rem; }
+#admin-login-form input {
+  margin-top: 0.18rem;
+  margin-bottom: 1.07rem;
+  width: 100%;
+  font-size: 1rem;
+  border-radius: 7px;
+  border: 1.2px solid #e5c473;
+  padding: 0.6em 1em;
+  transition: border 0.19s;
+}
+#admin-login-form input:focus {
+  border: 1.2px solid #d9a444;
+  outline: none;
+}
+#admin-login-form button {
+  width: 100%;
+  background: #d9a444;
+  color: #232323;
+  font-size: 1.06rem;
+  font-weight: bold;
+  border: none;
+  border-radius: 5px;
+  padding: 0.65em 0;
+  transition: background 0.15s;
+  cursor: pointer;
+}
+#admin-login-form button:hover {
+  background: #b37514;
+  color: #fff;
+}
+.admin-dashboard {
+  max-width: 900px;
+  background: #fff;
+  margin: 2rem auto 3rem;
+  padding: 2.5rem 2rem;
+  border-radius: 12px;
+  box-shadow: 0 2px 24px #23232320;
+}
+.admin-dashboard h2 {
+  color: #d9a444;
+  font-size: 2.1rem;
+  margin-bottom: 1.3rem;
+}
+.admin-section {
+  margin-bottom: 2.7rem;
+}
+.admin-section:last-child { margin-bottom: 0; }
+.admin-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 1.4rem;
+}
+.admin-table th, .admin-table td {
+  text-align: left;
+  padding: 0.85rem 1rem;
+}
+.admin-table th {
+  background: #f9d17b33;
+  color: #b37514;
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+.admin-table td {
+  background: #f8f9fb;
+  color: #252525;
+  border-bottom: 1px solid #ece0cb;
+  font-size: 1rem;
+}
+.action-btn {
+  background: #d9a444;
+  color: #232323;
+  border: none;
+  border-radius: 3px;
+  font-weight: bold;
+  margin-right: 0.8em;
+  padding: 0.43em 1.18em;
+  transition: background 0.15s;
+  cursor: pointer;
+}
+.action-btn.delete {
+  background: #ef4444;
+  color: #fff;
+}
+.action-btn.approve {
+  background: #23c16b;
+  color: #fff;
+}
+.action-btn:hover { opacity: 0.9; }
+
+@media (max-width: 992px) {
+  .admin-dashboard {
+    padding: 2.5rem 0.5rem;
+  }
+  .project-grid {
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  }
+}
+@media (max-width: 768px) {
+  nav#navbar { flex-direction: column; padding: 1.1rem 0.7rem; }
+  nav ul { gap: 1rem; }
+  .service-cards { flex-direction: column; gap: 1.1rem; align-items: center; }
+  .hero-title { font-size: 2.05rem; }
+  .admin-dashboard { padding: 0.6rem 0 !important; }
+}
+@media (max-width: 520px) {
+  nav .logo { font-size: 1.35rem; }
+  nav ul li a {
+    font-size: 0.95rem;
+    padding: 0.3em 0.5em;
+  }
+  .btn { font-size: 0.96rem; padding: 0.55em 1.1em; }
+  #review-form, #contact-form {
+    padding: 1.1rem 0.4rem;
+  }
+}

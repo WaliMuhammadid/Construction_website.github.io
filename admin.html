@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Panel | BuildWise</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="admin.js"></script>
+</head>
+<body>
+  <div class="admin-login" id="admin-login-section">
+    <h2>Admin Login</h2>
+    <form id="admin-login-form">
+      <label for="admin-username">Username</label>
+      <input type="text" id="admin-username" required autocomplete="username">
+      <label for="admin-password">Password</label>
+      <input type="password" id="admin-password" required autocomplete="current-password">
+      <button type="submit">Login</button>
+      <p id="login-error-msg" style="color:#d93a1b; display:none; margin-top:0.5rem;">Invalid credentials.</p>
+    </form>
+  </div>
+  <div class="admin-dashboard" id="admin-dashboard" style="display:none;">
+    <h2>Admin Dashboard</h2>
+    <div class="admin-section">
+      <h3>Contact Messages</h3>
+      <table class="admin-table" id="messages-table">
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Message</th>
+            <th>Date</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <!-- Populated by admin.js -->
+        </tbody>
+      </table>
+    </div>
+    <div class="admin-section">
+      <h3>Pending Reviews</h3>
+      <table class="admin-table" id="reviews-table">
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Review</th>
+            <th>Date</th>
+            <th>Status</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <!-- Populated by admin.js -->
+        </tbody>
+      </table>
+    </div>
+    <button class="btn" id="logout-btn">Logout</button>
+  </div>
+</body>
+</html>
